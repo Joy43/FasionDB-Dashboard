@@ -9,6 +9,7 @@ import {
   useGetShopsQuery,
 } from '../store/apiSlice';
 import { Plus, Edit2, Trash2, X } from 'lucide-react';
+import Loading from '../components/Loading';
 
 export default function Products() {
   const { data: productsRes, isLoading: loadingProducts, error: errorProducts } = useGetProductsQuery();
@@ -152,7 +153,7 @@ export default function Products() {
         </div>
 
         {loadingProducts ? (
-          <div className="loading-container">Loading products...</div>
+          <Loading message="Loading products..." />
         ) : errorProducts ? (
           <div className="error-container">Failed to load products.</div>
         ) : (

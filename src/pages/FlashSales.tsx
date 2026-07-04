@@ -5,6 +5,7 @@ import {
   useGetProductsQuery
 } from '../store/apiSlice';
 import { Plus, X, Zap, Percent, CheckSquare, Square } from 'lucide-react';
+import Loading from '../components/Loading';
 
 export default function FlashSales() {
   const { data: flashSalesRes, isLoading: loadingFlash, refetch } = useGetFlashSalesQuery();
@@ -83,7 +84,7 @@ export default function FlashSales() {
       </div>
 
       {loadingFlash ? (
-        <div style={{ textAlign: 'center', padding: '48px', color: 'var(--text-muted)' }}>Loading campaigns...</div>
+        <Loading message="Loading campaigns..." />
       ) : flashSales.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '48px', background: 'var(--bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)' }}>
           <Zap size={48} style={{ color: 'var(--text-muted)', marginBottom: '16px', opacity: 0.5 }} />

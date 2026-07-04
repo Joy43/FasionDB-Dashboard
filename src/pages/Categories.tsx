@@ -6,6 +6,7 @@ import {
   useDeleteCategoryMutation,
 } from '../store/apiSlice';
 import { Plus, Edit2, Trash2, X } from 'lucide-react';
+import Loading from '../components/Loading';
 
 export default function Categories() {
   const { data: categoriesRes, isLoading, error } = useGetCategoriesQuery();
@@ -86,7 +87,7 @@ export default function Categories() {
         </div>
 
         {isLoading ? (
-          <div className="loading-container">Loading categories...</div>
+          <Loading message="Loading categories..." />
         ) : error ? (
           <div className="error-container">Failed to load categories.</div>
         ) : (

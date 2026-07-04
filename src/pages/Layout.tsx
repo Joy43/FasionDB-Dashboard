@@ -2,6 +2,7 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../store/authSlice';
 import type { RootState } from '../store';
+import logo from '../assets/logo.gif';
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -29,10 +30,12 @@ export default function Layout() {
       {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <Sparkles size={24} />
-          <span>Fasionbd Panel</span>
+          <div className="sidebar-logo-wrapper">
+            <img src={logo} alt="Fasionbd Logo" className="sidebar-logo-img" />
+          </div>
+          <span className="sidebar-brand-text">Fasionbd</span>
         </div>
-
+    
         <nav style={{ flex: 1 }}>
           <ul className="sidebar-menu">
             <li className="sidebar-item">

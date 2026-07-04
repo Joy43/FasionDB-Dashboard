@@ -6,6 +6,7 @@ import {
   useDeleteBrandMutation,
 } from '../store/apiSlice';
 import { Plus, Edit2, Trash2, X } from 'lucide-react';
+import Loading from '../components/Loading';
 
 export default function Brands() {
   const { data: brandsRes, isLoading, error } = useGetBrandsQuery();
@@ -80,7 +81,7 @@ export default function Brands() {
         </div>
 
         {isLoading ? (
-          <div className="loading-container">Loading brands...</div>
+          <Loading message="Loading brands..." />
         ) : error ? (
           <div className="error-container">Failed to load brands.</div>
         ) : (

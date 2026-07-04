@@ -6,6 +6,7 @@ import {
   useDeleteShopMutation,
 } from '../store/apiSlice';
 import { Plus, Edit2, Trash2, X } from 'lucide-react';
+import Loading from '../components/Loading';
 
 export default function Shops() {
   const { data: shopsRes, isLoading, error } = useGetShopsQuery();
@@ -117,7 +118,7 @@ export default function Shops() {
         </div>
 
         {isLoading ? (
-          <div className="loading-container">Loading shops...</div>
+          <Loading message="Loading shops..." />
         ) : error ? (
           <div className="error-container">Failed to load shops.</div>
         ) : (

@@ -6,6 +6,7 @@ import {
 } from '../store/apiSlice';
 import { ShoppingBag, Tag, Award, Store, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Loading from '../components/Loading';
 
 export default function Overview() {
   const { data: productsRes, isLoading: loadingProducts } = useGetProductsQuery();
@@ -32,9 +33,7 @@ export default function Overview() {
       </div>
 
       {isLoading ? (
-        <div className="loading-container">
-          <p>Loading database metrics...</p>
-        </div>
+        <Loading message="Loading database metrics..." />
       ) : (
         <>
           <div className="stats-grid">
