@@ -4,7 +4,7 @@ import {
   useCreateFlashSaleMutation,
   useGetProductsQuery
 } from '../store/apiSlice';
-import { Plus, X, Zap, Percent, Calendar, CheckSquare, Square } from 'lucide-react';
+import { Plus, X, Zap, Percent, CheckSquare, Square } from 'lucide-react';
 
 export default function FlashSales() {
   const { data: flashSalesRes, isLoading: loadingFlash, refetch } = useGetFlashSalesQuery();
